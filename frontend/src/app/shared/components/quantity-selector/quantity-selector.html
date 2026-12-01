@@ -1,1 +1,24 @@
-<p>quantity-selector works!</p>
+<div class="quantity-selector">
+
+    <button type="button" class="quantity-button decrease-button" [disabled]="quantity() <= 0" (click)="decrease()"
+        aria-label="Disminuir cantidad">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" aria-hidden="true">
+            <path d="M5 12h14"></path>
+        </svg>
+    </button>
+
+    <span class="quantity-value" aria-live="polite">
+        {{ quantity() }}
+    </span>
+
+    <button type="button" class="quantity-button increase-button" [disabled]="quantity() >= maxQuantity()"
+        (click)="increase()" aria-label="Aumentar cantidad">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" aria-hidden="true">
+            <path d="M12 5v14"></path>
+            <path d="M5 12h14"></path>
+        </svg>
+    </button>
+
+</div>

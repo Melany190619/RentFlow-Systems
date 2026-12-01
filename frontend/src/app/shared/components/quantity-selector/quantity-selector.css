@@ -1,0 +1,59 @@
+:host {
+    display: inline-block;
+}
+
+.quantity-selector {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.quantity-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.decrease-button {
+    background-color: #ffffff;
+    border: 1px solid #dce4e0;
+    color: #475569;
+}
+
+.decrease-button:hover:not(:disabled) {
+    background-color: #f1f5f9;
+}
+
+.increase-button {
+    background-color: #059669;
+    border: 1px solid #059669;
+    color: #ffffff;
+}
+
+.increase-button:hover:not(:disabled) {
+    background-color: #047857;
+}
+
+.quantity-value {
+    min-width: 30px;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: #1e293b;
+}
+
+.quantity-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.quantity-button:focus-visible {
+    outline: 2px solid #059669;
+    outline-offset: 3px;
+}
