@@ -1,1 +1,8 @@
-<p>category-filter works!</p>
+<div class="category-container">
+    @for (category of categories(); track category) {
+    <button type="button" class="category-button" [class.active]="selectedCategory() === category"
+        [attr.aria-pressed]="selectedCategory() === category" (click)="selectCategory(category)">
+        {{ category }}
+    </button>
+    }
+</div>

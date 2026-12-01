@@ -1,0 +1,52 @@
+:host {
+    display: block;
+    width: 100%;
+}
+
+.category-container {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.category-button {
+    padding: 10px 20px;
+    border: 1px solid #dce4e0;
+    border-radius: 24px;
+    background-color: #ffffff;
+    color: #475569;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.category-button:hover {
+    background-color: #ecfdf5;
+    border-color: #059669;
+    color: #059669;
+}
+
+.category-button.active {
+    background-color: #059669;
+    border-color: #059669;
+    color: #ffffff;
+}
+
+.category-button:focus-visible {
+    outline: 2px solid #059669;
+    outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+    .category-container {
+        gap: 8px;
+    }
+
+    .category-button {
+        padding: 8px 14px;
+        font-size: 13px;
+    }
+}

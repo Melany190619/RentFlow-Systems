@@ -1,9 +1,20 @@
-import { Component } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 
 @Component({
-  imports: [],
   selector: 'app-category-filter',
-  styleUrl: './category-filter.css',
+  standalone: true,
+  imports: [],
   templateUrl: './category-filter.html',
+  styleUrl: './category-filter.css'
 })
-export class CategoryFilter {}
+export class CategoryFilter {
+  categories = input<string[]>([]);
+  selectedCategory = input<string>('Todos');
+
+  categoryChange = output<string>();
+
+  // Comunica a la página la categoría seleccionada.
+  selectCategory(category: string): void {
+    this.categoryChange.emit(category);
+  }
+}
