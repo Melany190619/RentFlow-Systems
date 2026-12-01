@@ -1,9 +1,27 @@
-import { Component } from '@angular/core';
+import { Component, input, output, signal } from '@angular/core';
 
 @Component({
-  imports: [],
   selector: 'app-search-bar',
-  styleUrl: './search-bar.css',
+  standalone: true,
+  imports: [],
   templateUrl: './search-bar.html',
+  styleUrl: './search-bar.css'
 })
-export class SearchBar {}
+export class SearchBar {
+  placeholder = input<string>('Buscar mobiliario...');
+  searchText = signal('');
+  searchChange = output<string>();
+
+  // Notifica al componente padre cuando cambia la búsqueda.
+  onSearch(event: Event): void {
+    const value = (event.target as HTMLInputElement).value;
+
+    this.searchText.set(value);
+    this.searchChange.emit(value);
+  }
+
+  clearSearch(): void {
+    this.searchText.set('');
+    this.searchChange.emit('');
+  }
+}
