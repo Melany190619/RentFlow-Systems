@@ -10,15 +10,9 @@ import { Order } from '../../shared/services/order';
 @Component({
   selector: 'app-nueva-renta',
   standalone: true,
-  imports: [
-    RouterLink,
-    Navbar,
-    SearchBar,
-    CategoryFilter,
-    ProductCard
-  ],
+  imports: [RouterLink, Navbar, SearchBar, CategoryFilter, ProductCard],
   templateUrl: './nueva-renta.html',
-  styleUrl: './nueva-renta.css'
+  styleUrl: './nueva-renta.css',
 })
 export class NuevaRenta {
   private orderService = inject(Order);
@@ -26,13 +20,7 @@ export class NuevaRenta {
   userName = signal('José M.');
   role = signal('Empleados');
 
-  categories = signal([
-    'Todos',
-    'Sillas',
-    'Mesas',
-    'Toldos',
-    'Salas Lounge'
-  ]);
+  categories = signal(['Todos', 'Sillas', 'Mesas', 'Toldos', 'Salas Lounge']);
 
   searchText = signal('');
   selectedCategory = signal('Todos');
@@ -43,10 +31,11 @@ export class NuevaRenta {
       id: 1,
       name: 'Silla Tiffany',
       category: 'Sillas',
-      description: 'Silla blanca y elegante para bodas, cenas y celebraciones. Ligera y fácil de transportar.',
+      description:
+        'Silla blanca y elegante para bodas, cenas y celebraciones. Ligera y fácil de transportar.',
       image: '/images/products/silla-tiffany.jpg',
       pricePerDay: 85,
-      stock: 120
+      stock: 120,
     },
     {
       id: 2,
@@ -55,7 +44,7 @@ export class NuevaRenta {
       description: 'Mesa redonda ideal para banquetes y eventos sociales.',
       image: '/images/products/mesa-redonda.jpg',
       pricePerDay: 350,
-      stock: 32
+      stock: 32,
     },
     {
       id: 3,
@@ -64,7 +53,7 @@ export class NuevaRenta {
       description: 'Toldo blanco para eventos al aire libre.',
       image: '/images/products/toldo-blanco.jpg',
       pricePerDay: 1500,
-      stock: 8
+      stock: 8,
     },
     {
       id: 4,
@@ -73,7 +62,7 @@ export class NuevaRenta {
       description: 'Sala cómoda y elegante para eventos y recepciones.',
       image: '/images/products/sala-lounge.jpg',
       pricePerDay: 1800,
-      stock: 6
+      stock: 6,
     },
     {
       id: 5,
@@ -82,7 +71,7 @@ export class NuevaRenta {
       description: 'Silla práctica y resistente para todo tipo de eventos.',
       image: '/images/products/silla-plegable.jpg',
       pricePerDay: 45,
-      stock: 200
+      stock: 200,
     },
     {
       id: 6,
@@ -91,8 +80,8 @@ export class NuevaRenta {
       description: 'Mesa rectangular para reuniones y banquetes.',
       image: '/images/products/mesa-rectangular.jpg',
       pricePerDay: 280,
-      stock: 24
-    }
+      stock: 24,
+    },
   ]);
 
   // Almacena la cantidad seleccionada por cada producto.
@@ -105,12 +94,10 @@ export class NuevaRenta {
     const search = this.normalizeText(this.searchText());
     const category = this.selectedCategory();
 
-    return this.products().filter(product => {
-      const matchesSearch = this.normalizeText(product.name)
-        .includes(search);
+    return this.products().filter((product) => {
+      const matchesSearch = this.normalizeText(product.name).includes(search);
 
-      const matchesCategory =
-        category === 'Todos' || product.category === category;
+      const matchesCategory = category === 'Todos' || product.category === category;
 
       return matchesSearch && matchesCategory;
     });
@@ -129,30 +116,24 @@ export class NuevaRenta {
   }
 
   updateQuantity(productId: number, quantity: number): void {
-  const product = this.products().find(
-    item => item.id === productId
-  );
+    const product = this.products().find((item) => item.id === productId);
 
-  if (!product) {
-    return;
+    if (!product) {
+      return;
+    }
+
+    const addedQuantity = this.orderService.getQuantity(productId);
+    const availableStock = product.stock - addedQuantity;
+
+    if (!Number.isInteger(quantity) || quantity < 0 || quantity > availableStock) {
+      return;
+    }
+
+    this.selectedQuantities.update((current) => ({
+      ...current,
+      [productId]: quantity,
+    }));
   }
-
-  const addedQuantity = this.orderService.getQuantity(productId);
-  const availableStock = product.stock - addedQuantity;
-
-  if (
-    !Number.isInteger(quantity) ||
-    quantity < 0 ||
-    quantity > availableStock
-  ) {
-    return;
-  }
-
-  this.selectedQuantities.update(current => ({
-    ...current,
-    [productId]: quantity
-  }));
-}
 
   openProductDetails(product: Product): void {
     this.selectedProduct.set(product);
@@ -168,16 +149,15 @@ export class NuevaRenta {
   }
 
   getAddedQuantity(productId: number): number {
-  return this.orderService.getQuantity(productId);
-}
-
-// Confirma la selección y reinicia el contador de la tarjeta.
-addProductToOrder(product: Product, quantity: number): void {
-  const added = this.orderService.addProduct(product, quantity);
-
-  if (added) {
-    this.updateQuantity(product.id, 0);
+    return this.orderService.getQuantity(productId);
   }
-}
 
+  // Confirma la selección y reinicia el contador de la tarjeta.
+  addProductToOrder(product: Product, quantity: number): void {
+    const added = this.orderService.addProduct(product, quantity);
+
+    if (added) {
+      this.updateQuantity(product.id, 0);
+    }
+  }
 }
