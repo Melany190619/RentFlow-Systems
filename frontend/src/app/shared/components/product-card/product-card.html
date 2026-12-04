@@ -1,1 +1,49 @@
-<p>product-card works!</p>
+<article class="product-card">
+
+    <button type="button" class="product-details" (click)="openDetails()"
+        [attr.aria-label]="'Ver detalles de ' + product().name">
+        <div class="image-container">
+            <img [src]="product().image" [alt]="product().name" loading="lazy" />
+        </div>
+
+        <div class="product-information">
+            <h3>{{ product().name }}</h3>
+
+            <span class="stock-label" [class.out-of-stock]="availableStock() === 0">
+                @if (availableStock() > 0) {
+                {{ availableStock() }} disponibles
+                } @else {
+                Sin disponibilidad
+                }
+            </span>
+        </div>
+    </button>
+
+    <div class="quantity-section">
+
+        <app-quantity-selector [quantity]="quantity()" [maxQuantity]="maxQuantity()"
+            (quantityChange)="onQuantityChange($event)" />
+
+        <button type="button" class="add-button" [disabled]="quantity() <= 0 || quantity() > maxQuantity()"
+            (click)="confirmSelection()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 3h2l3 12h11l3-9H6"></path>
+                <circle cx="9" cy="20" r="1"></circle>
+                <circle cx="19" cy="20" r="1"></circle>
+            </svg>
+
+            Agregar
+        </button>
+
+    </div>
+
+    @if (addedQuantity() > 0) {
+    <div class="order-indicator" aria-live="polite">
+        ✓ {{ addedQuantity() }}
+        {{ addedQuantity() === 1 ? 'unidad' : 'unidades' }}
+        en el pedido
+    </div>
+    }
+
+</article>
