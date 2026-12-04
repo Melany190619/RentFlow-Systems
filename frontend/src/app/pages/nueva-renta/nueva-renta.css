@@ -1,0 +1,117 @@
+:host {
+    display: block;
+    min-height: 100vh;
+    background-color: #f4f7f6;
+    color: #142522;
+}
+
+.rental-container {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 16px 24px 48px;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    color: #142522;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+
+.back-link:hover {
+    background-color: #e5eeea;
+}
+
+.page-heading {
+    margin-top: 48px;
+    margin-bottom: 24px;
+}
+
+.section-label {
+    color: #087c5b;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.page-heading h1 {
+    margin: 6px 0 8px;
+    font-size: 46px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -1.5px;
+}
+
+.page-heading p {
+    margin: 0;
+    color: #6b7d77;
+    font-size: 16px;
+}
+
+.catalog-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.search-section {
+    width: 100%;
+    max-width: 760px;
+}
+
+.search-hint {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-top: 8px;
+    color: #6b7d77;
+    font-size: 12px;
+}
+
+.search-hint span {
+    color: #087c5b;
+    font-weight: 700;
+}
+
+.catalog-section {
+    margin-top: 32px;
+}
+
+.product-count {
+    margin-bottom: 16px;
+    color: #6b7d77;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Adaptación para dispositivos móviles. */
+@media (max-width: 640px) {
+    .rental-container {
+        padding: 16px 16px 32px;
+    }
+
+    .page-heading {
+        margin-top: 28px;
+        margin-bottom: 20px;
+    }
+
+    .page-heading h1 {
+        font-size: 32px;
+        letter-spacing: -1px;
+    }
+
+    .page-heading p {
+        font-size: 14px;
+    }
+
+    .search-hint {
+        font-size: 11px;
+    }
+}

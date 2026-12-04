@@ -1,1 +1,43 @@
-<p>nueva-renta works!</p>
+<app-navbar [userName]="userName()" [role]="role()" />
+
+<main class="rental-container">
+
+    <a routerLink="/home" class="back-link">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m15 18-6-6 6-6"></path>
+        </svg>
+        Inicio
+    </a>
+
+    <section class="page-heading">
+        <span class="section-label">Nueva renta</span>
+
+        <h1>Elige el mobiliario</h1>
+
+        <p>Busca por nombre o selecciona una categoría.</p>
+    </section>
+
+    <section class="catalog-controls">
+
+        <div class="search-section">
+            <app-search-bar placeholder="Buscar sillas, mesas, toldos..." (searchChange)="onSearchChange($event)" />
+
+            <p class="search-hint">
+                <span>✓</span>
+                Encuentra productos aunque escribas sin acentos,
+                con mayúsculas o solo una parte.
+            </p>
+        </div>
+
+        <app-category-filter [categories]="categories()" [selectedCategory]="selectedCategory()"
+            (categoryChange)="onCategoryChange($event)" />
+
+    </section>
+
+    <!-- Aquí integraremos las tarjetas del catálogo. -->
+    <section class="catalog-section">
+        <p class="product-count">0 productos encontrados</p>
+    </section>
+
+</main>

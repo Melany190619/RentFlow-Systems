@@ -1,9 +1,8 @@
 
 import { Routes } from '@angular/router';
-
-// Importamos los componentes de nuestras páginas.
 import { Login } from './pages/login/login';
 import { Home } from './pages/home/home';
+import { NuevaRenta } from './pages/nueva-renta/nueva-renta';
 
 export const routes: Routes = [
   {
@@ -21,5 +20,10 @@ export const routes: Routes = [
     path: '',
     redirectTo: 'login',
     pathMatch: 'full'
+  },
+  {
+    // Pantalla de nueva-renta
+    path: 'nueva-renta', 
+    component: NuevaRenta  
   }
 ];
